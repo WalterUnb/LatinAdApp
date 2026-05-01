@@ -1,0 +1,34 @@
+
+<div class="container d-flex justify-content-center">
+    <img src="assets/images/LOGO-LATINAD.png" width="20%" height="20%" alt="LatinAd Logo">
+</div>
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card" style="width: 32rem;">
+        <div class="card-body">
+            <form name="loginForm" ng-submit="login.auth()" autocomplete="off" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Usuario</label>
+                    <input type="text" class="form-control" id="username" ng-model="login.username" autocomplete="off" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input type="password" class="form-control" id="password" ng-model="login.password" autocomplete="off" required>
+                </div>
+                <div class="d-flex justify-content-end">
+                    
+                </div>
+                <div class="d-flex justify-content-end">
+                    <div class="m-2">
+                        <button type="button" class="btn btn-secondary" ng-click="login.clean()" >Limpiar</button>
+                    </div>
+                    <div class="m-2">
+                        <button type="submit" class="btn btn-primary" ng-disabled="loginForm.$invalid">Acceder</button>
+                    </div>
+                </div>
+                <div ng-if="login.error" class="mt-2 alert alert-danger">
+                    {{ login.error }}
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

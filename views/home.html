@@ -1,0 +1,159 @@
+<main class="container overflow-auto mt-5">
+    <div class="row mb-2">
+        <div class="col-lg6 col-md-6 col-sm-6 col-12">
+            <h2 style="font-weight: bold;color: #0197f6;">Consulta de datos</h2>
+        </div>
+        <div class="col-lg6 col-md-6 col-sm-6 col-12 d-flex" style="justify-content: end;">
+            <button type="button" class="btn btn-success" style="font-weight: bold;" ng-click="goToCreate()">+ Crear contenido</button>
+        </div>
+    </div>
+    <div style="text-align:center;">
+        <form class="col-lg-12 col-md-12 col-sm-12 col-xs-12"
+            style="border:1px solid #ccc; background:#F5F5F5;padding:10px; margin-top: 0px;border-radius: 5px;">
+            <div class="row align-items-center" style="margin-top:10px;">
+                <div class="col-lg-3 col-md-3 col-sm-6 col-12">
+                    <div class="form-floating mb-3" style="text-align: left;">
+                        <label for="name" class="form-label" style="margin-bottom: 0;">Nombre</label>
+                        <input type="text" class="form-control" id="name" ng-model="name">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-12">
+                    <div class="mb-3" style="text-align: left;">
+                        <label for="tipoSelect" class="form-label" style="margin-bottom: 0;">Tipo</label>
+                        <select class="form-select select-filter" id="tipoSelect" ng-model="type" ng-options="type.value as type.to_show for type in types">
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-12">
+                    <div class="form-floating mb-3" style="text-align: left;">
+                        <label for="folder_id" class="form-label" style="margin-bottom: 0;">Carpeta</label>
+                        <input type="text" class="form-control" id="folder_id" ng-model="folder_id" ng-keypress="soloNumeros($event)">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-3 col-sm-6 col-12">
+                    <div class="form-floating mb-3" style="text-align: left;">
+                        <label for="category_id" class="form-label" style="margin-bottom: 0;">Categoría</label>
+                        <input type="text" class="form-control" id="category_id" ng-model="category_id" ng-keypress="soloNumeros($event)">
+                    </div>
+                </div>
+                <div class="row offset-lg-6 col-lg-6 col-md-12 col-sm-12 col-12 mt-2 reportButtons" style="justify-content:right;display: flex;">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-12" style="text-align:right;">
+                        <button type="button" class="btn btn-outline-primary btn-lg btn-assign-secondary" style="margin:10px;font-size:14px;width:100%;" ng-click="clean()">Limpiar</button>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-12" style="text-align:right;">
+                        <button class="btn btn btn-primary btn-lg color_primary" style="margin:10px;font-size:14px;width:100%;background-color: #147cec !important; border-color: #147cec !important;" ng-click="search()">Buscar</button>
+                    </div>		
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="row" style="margin: auto;">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding: inherit;" ng-if="items.length != 0">
+            <table id="table" class="table table-hover table-mc-light-blue">
+                <thead>
+                    <tr>
+                        <th class="font-bold" style="text-align:center;"></th>
+                        <th class="font-bold" style="text-align:center;">Nombre</th>
+                        <th class="font-bold" style="text-align:center;">Tipo</th>
+                        <th class="font-bold" style="text-align:center;">Carpeta Asignada</th>
+                        <th class="font-bold" style="text-align:center;">Categoría Asignada</th>
+                        <th class="font-bold" style="text-align:center;">Fecha de creación</th>
+                        <th style="text-align:center;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in items">
+                        <td ng-if="item.type=='video'">
+                            <i class="fas fa-video"></i>
+                        </td>
+                        <td ng-if="item.type=='image'">
+                            <i class="fas fa-image"></i>
+                        </td>
+                        <td ng-if="item.name!=null" style="text-align: center;">
+                            {{item.name}}
+                        </td>
+                        <td ng-if="item.name==null" style="text-align: center;">
+                            &nbsp;
+                        </td>
+                        <td ng-if="item.type!=null" style="text-align: center;">
+                            {{item.type}}
+                        </td>
+                        <td ng-if="item.type==null" style="text-align: center;">
+                            &nbsp;
+                        </td>
+                        <td ng-if="item.folder_name!=null" style="text-align: center;">
+                            {{item.folder_name}}
+                        </td>
+                        <td ng-if="item.folder_name==null" style="text-align: center;">
+                            &nbsp;
+                        </td>
+                        <td ng-if="item.category_name!=null" style="text-align: center;">
+                            {{item.category_name}}
+                        </td>
+                        <td ng-if="item.category_name==null" style="text-align: center;">
+                            &nbsp;
+                        </td>
+                        <td ng-if="item.date_formatting!=null" style="text-align: center;">
+                            {{item.date_formatting}}
+                        </td>
+                        <td ng-if="item.date_formatting==null" style="text-align: center;">
+                            &nbsp;
+                        </td>
+                        <td>
+                            <i ng-click="confirmDelete(item.id)" class="fas fa-trash" style="color: rgb(217, 17, 17);cursor: pointer;"></i>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<div class="modal fade" id="modalConfirm" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirmación</h5>
+      </div>
+      <div class="modal-body">
+        <p>{{confirm}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger" data-dismiss="modal" ng-click="delete()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalSuccess" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Proceso Satisfactorio</h5>
+      </div>
+      <div class="modal-body">
+        <p>{{success}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalAdvertencia" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Advertencia</h5>
+      </div>
+      <div class="modal-body">
+        <p>{{error}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
